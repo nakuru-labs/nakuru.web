@@ -14,18 +14,22 @@
       Tools for game developers
     </p>
 
-    <!-- Links -->
-    <div class="links" :class="{ visible: shown }">
-      <a
-        class="cta"
-        href="https://fludex.dev"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+    <!-- Fludex — image + button as one unit -->
+    <a
+      class="fludex-card" :class="{ visible: shown }"
+      href="https://fludex.dev"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="/fludex-card.png" alt="FludeX plugin preview" />
+      <div class="fludex-cta">
         <span>Explore FludeX</span>
         <span class="cta-arrow">→</span>
-      </a>
+      </div>
+    </a>
 
+    <!-- Contact -->
+    <div class="links" :class="{ visible: shown }">
       <a class="contact" href="mailto:contact@nakurulabs.com">
         contact@nakurulabs.com
       </a>
@@ -126,6 +130,67 @@ onMounted(() => {
   transform: translateY(0);
 }
 
+/* ── Fludex card — image + button as one unit ── */
+.fludex-card {
+  display: block;
+  width: min(240px, 45vw);
+  margin-bottom: 32px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s, border-color 0.25s;
+}
+
+.fludex-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fludex-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 56px rgba(0, 0, 0, 0.6);
+}
+
+.fludex-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fludex-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background 0.25s;
+}
+
+.fludex-card:hover .fludex-cta {
+  background: var(--accent);
+}
+
+.cta-arrow {
+  transition: transform 0.2s;
+}
+
+.fludex-card:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
 /* ── Links ── */
 .links {
   display: flex;
@@ -143,57 +208,6 @@ onMounted(() => {
   transform: translateY(0);
 }
 
-/* ── CTA button — white border, fills violet on hover ── */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 32px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  position: relative;
-  overflow: hidden;
-  transition: color 0.25s, border-color 0.25s;
-}
-
-.cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 0;
-}
-
-.cta:hover {
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
-.cta:hover::before {
-  transform: scaleX(1);
-}
-
-.cta span,
-.cta-arrow {
-  position: relative;
-  z-index: 1;
-}
-
-.cta-arrow {
-  transition: transform 0.2s;
-}
-
-.cta:hover .cta-arrow {
-  transform: translateX(5px);
-}
 
 /* ── Contact link ── */
 .contact {
