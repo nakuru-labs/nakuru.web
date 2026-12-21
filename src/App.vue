@@ -5,7 +5,7 @@
 
     <header class="nav">
       <a class="brand" href="/" aria-label="Nakuru Labs">
-        <img src="/logo-lockup.png" alt="" class="brand-logo" />
+        <span class="brand-name">Nakuru Labs</span>
       </a>
       <a class="nav-link" href="mailto:contact@nakurulabs.com">Contact</a>
     </header>
@@ -13,6 +13,10 @@
     <main>
       <!-- Studio hero -->
       <section class="hero">
+        <div class="hero-mark" aria-hidden="true">
+          <span class="hero-mark-halo" />
+          <BrandMark />
+        </div>
         <p class="eyebrow">Tools for game developers</p>
         <h1>We build tools that <span class="accent">game developers</span> use every day.</h1>
         <p class="lead">
@@ -87,6 +91,8 @@
 </template>
 
 <script setup>
+import BrandMark from './components/BrandMark.vue'
+
 const year = new Date().getFullYear()
 
 const links = {
@@ -117,14 +123,18 @@ main, .nav, .footer { position: relative; z-index: 1; max-width: 1080px; margin:
 
 /* Nav */
 .nav { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-logo { height: 56px; width: auto; mix-blend-mode: lighten; }
-.brand-name { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-name { font-size: .78rem; letter-spacing: .34em; text-transform: uppercase; color: var(--text); }
 .nav-link { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 12px 4px; transition: color .2s; }
 .nav-link:hover { color: var(--text); }
 
 /* Hero */
-.hero { text-align: center; padding-top: 72px; }
+.hero { text-align: center; padding-top: 48px; }
+.hero-mark { position: relative; width: 104px; height: 104px; margin: 0 auto 36px; }
+.hero-mark-halo { position: absolute; inset: -28px; border-radius: 50%; background: radial-gradient(circle, rgba(162,89,255,.16), rgba(124,58,237,.04) 55%, transparent 72%); filter: blur(12px); }
+.hero-mark :deep(.mark) { position: relative; filter: drop-shadow(0 0 10px rgba(162,89,255,.18)); }
+.hero-mark :deep(.mark-gem) { animation: gem 5s ease-in-out infinite; }
+@keyframes gem { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 .eyebrow { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
 h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.8rem, 8vw, 5.4rem); line-height: 1; letter-spacing: .02em; margin: 18px auto 20px; max-width: 14em; }
 .accent { color: var(--accent); }
@@ -181,5 +191,5 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 
   .product { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
   .section { padding-top: 72px; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .hero-mark :deep(.mark-gem) { animation: none; } }
 </style>
