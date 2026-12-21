@@ -4,18 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo-mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Nakuru Labs — Tools for game developers." />
-    <title>Nakuru Labs</title>
+    <meta name="description" content="Nakuru Labs is a small studio that makes practical tools for Unity developers. Creator of FludeX." />
+    <title>Nakuru Labs — Tools for game developers</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400&family=Quicksand:wght@400&display=swap" rel="stylesheet" />
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_ID%"></script>
+    <!-- Google Analytics: skipped on local machines so our own dev sessions do not count as visitors -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){ dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', '%VITE_GA_ID%');
+      if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=%VITE_GA_ID%';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', '%VITE_GA_ID%');
+      }
     </script>
   </head>
   <body>
